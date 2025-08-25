@@ -34,42 +34,44 @@ class Board:
                     return False
         return True
 
-    def is_valid(self, empty, num): # This method checks all the valid methods and returns 
-        row, col = empty
+    def is_valid(self, empty, num): # This method checks all the valid methods and returns True if all the methods return True
+        row, col = empty # it receives the row and column index from the find_empty_cell method.
         valid_in_row = self.valid_in_row(row, num)
         valid_in_col = self.valid_in_col(col, num)
         valid_in_square = self.valid_in_square(row, col, num)
         return all([valid_in_row, valid_in_col, valid_in_square])
 
-    def solver(self):
-        if (next_empty := self.find_empty_cell()) is None:
+    def solver(self): # This method solves the puzzle by taking a guess (looping through 1 - 9) and checking if it can solve the puzzle for every empty cell.
+        if (next_empty := self.find_empty_cell()) is None: # if next_empty = self.find_empty_cell is None then it returns True meaning the puzzle is solved as there are no empty cells
             return True
-        for guess in range(1, 10):
-            if self.is_valid(next_empty, guess):
+        for guess in range(1, 10): # loops through the numbers 1 - 9 as guesses
+            if self.is_valid(next_empty, guess): # checks if they are valid in that empty cell
                 row, col = next_empty
-                self.board[row][col] = guess
-                if self.solver():
-                    return True
-                self.board[row][col] = 0
+                self.board[row][col] = guess # places the number in that cell
+                if self.solver(): # checks if the puzzle is solved or not. The solver is a recursive call meaning it keeps calling itself in an infinite nested call until it cannot solve with that guess and returns false.
+                    return True # if solved it returns True
+                self.board[row][col] = 0 # if false is returned, it reinitialises that cell back to zero and tries another guess.
         return False
 
-def solve_sudoku(board):
-    gameboard = Board(board)
-    print(f'Puzzle to solve:\n{gameboard}')
-    if gameboard.solver():
+def solve_sudoku(board): # this function implements all the necessary methods from the class to solve the puzzle. It takes the puzzle and passes it to the class.
+    gameboard = Board(board) # the instance of the class gameboard is created.
+    print(f'Puzzle to solve:\n{gameboard}') # it prints the board which is a string representation from the __repr__ method.
+    if gameboard.solver(): # it calls the method solver() and if it returns true, the result is displayed, if false the puzzle is unsolvable
         print(f'Solved puzzle:\n{gameboard}')
     else:
         print('The provided puzzle is unsolvable.')
     return gameboard
 
 puzzle = [
-  [0, 0, 2, 0, 0, 8, 0, 0, 0],
-  [0, 0, 0, 0, 0, 3, 7, 6, 2],
-  [4, 3, 0, 0, 0, 0, 8, 0, 0],
-  [0, 5, 0, 0, 3, 0, 0, 9, 0],
-  [0, 4, 0, 0, 0, 0, 0, 2, 6],
-  [0, 0, 0, 4, 6, 7, 0, 0, 0],
-  [0, 8, 6, 7, 0, 4, 0, 0, 0],
-  [0, 0, 0, 5, 1, 9, 0, 0, 8],
-  [1, 7, 0, 0, 0, 6, 0, 0, 5]
+  [0, 7, 0, 0, 4, 6, 3, 2, 0],
+  [0, 6, 0, 0, 3, 7, 0, 9, 0],
+  [3, 0, 5, 0, 2, 8, 7, 6, 0],
+  [1, 2, 8, 3, 5, 9, 6, 4, 7],
+  [4, 3, 6, 2, 7, 1, 0, 0, 9],
+  [0, 0, 0, 6, 8, 4, 2, 1, 3],
+  [0, 0, 0, 8, 1, 2, 9, 0, 6],
+  [6, 8, 0, 4, 9, 3, 0, 0, 0],
+  [0, 0, 0, 7, 6, 5, 6, 0, 0]
 ]
+
+solve_sudoku(puzzle)
